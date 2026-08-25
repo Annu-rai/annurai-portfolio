@@ -70,6 +70,34 @@ export const PROJECTS: Project[] = [
     image: "/projects/nostds.png",
     liveUrl: "https://nostds.com/",
   },
+  {
+    title: "CIS Payroll",
+    subtitle: "Contractor Payroll Console",
+    description:
+      "Interactive payroll demo for a contractor information system, walking through weekly timesheets and worker pay breakdowns via a live, client-side state machine.",
+    contributions: [
+      "Built a weekly timesheet view with per-worker pay breakdowns",
+      "Designed a rules-based state machine to model pay-status transitions",
+      "Ran state transitions entirely in the browser for instant, server-free interaction",
+      "Structured the demo to mirror the real submission's backend transition rules",
+    ],
+    tech: ["TypeScript", "Next.js", "State Machine"],
+    liveUrl: "https://cis-payroll-demo.vercel.app/",
+  },
+  {
+    title: "AI E-commerce Assistant",
+    subtitle: "AI-Powered Shopping Copilot",
+    description:
+      "Trailhead Supply Co. — an outdoor & travel gear storefront where an AI copilot sits alongside traditional browsing, backed by real inventory, pricing, and checkout.",
+    contributions: [
+      "Built an AI copilot for conversational product discovery and recommendations",
+      "Implemented hybrid vector + full-text search over the product catalog",
+      "Wired real-time inventory and pricing to a live database",
+      "Delivered a functional cart and checkout flow for end-to-end purchases",
+    ],
+    tech: ["Next.js", "TypeScript", "AI SDK", "Vector Search"],
+    liveUrl: "https://ai-ecommerce-assistant-alpha.vercel.app/",
+  },
 ];
 
 export type OngoingProject = {
