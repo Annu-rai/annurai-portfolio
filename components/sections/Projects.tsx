@@ -2,7 +2,13 @@ import Image from "next/image";
 import { IconArrowUpRight, IconBrandGithub } from "@tabler/icons-react";
 import SectionTitle from "@/components/common/SectionTitle";
 import Reveal from "@/components/ui/Reveal";
-import { PROJECTS, ONGOING_PROJECTS, CLIENT_SITES, type Project } from "@/data/projects";
+import {
+  PROJECTS,
+  ONGOING_PROJECTS,
+  OPEN_SOURCE_PROJECTS,
+  CLIENT_SITES,
+  type Project,
+} from "@/data/projects";
 
 function initials(title: string) {
   return title.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase();
@@ -144,6 +150,52 @@ export default function Projects() {
                 </p>
                 <p className="mt-3 text-xs text-slate-500">{project.stack}</p>
               </a>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="mb-4 mt-14 text-xs font-semibold uppercase tracking-widest text-slate-500">
+          Open Source
+        </h3>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {OPEN_SOURCE_PROJECTS.map((project) => (
+            <li
+              key={project.repoUrl}
+              className="group flex h-full flex-col rounded-lg border border-slate-800 p-4 transition-colors hover:border-teal-300/40 hover:bg-slate-800/40"
+            >
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between gap-2"
+              >
+                <span className="flex items-center gap-2">
+                  <IconBrandGithub size={15} className="shrink-0 text-slate-500" />
+                  <span className="text-sm font-medium text-slate-200 transition-colors group-hover:text-teal-300">
+                    {project.name}
+                  </span>
+                </span>
+                <IconArrowUpRight
+                  size={15}
+                  className="shrink-0 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal-300 motion-reduce:transition-none"
+                />
+              </a>
+              <p className="mt-2 text-sm leading-normal text-slate-400">
+                {project.description}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="text-xs text-slate-500">{project.stack}</span>
+                {project.releaseUrl && (
+                  <a
+                    href={project.releaseUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-full bg-teal-400/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-teal-300 transition-colors hover:bg-teal-400/20"
+                  >
+                    Latest Release
+                  </a>
+                )}
+              </div>
             </li>
           ))}
         </ul>

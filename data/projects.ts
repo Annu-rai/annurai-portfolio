@@ -98,6 +98,21 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "TypeScript", "AI SDK", "Vector Search"],
     liveUrl: "https://ai-ecommerce-assistant-alpha.vercel.app/",
   },
+  {
+    title: "Hive Template Importer",
+    subtitle: "Inspection Template Import Tool (Hive Inspect Take-Home)",
+    description:
+      "Imports Spectora inspection report templates from spreadsheet/HTML exports into a structured, editable database, so a template can be edited or duplicated without touching the original.",
+    contributions: [
+      "Built the spreadsheet/HTML export → structured Postgres import pipeline",
+      "Implemented template editing and duplication that never mutates the original import",
+      "Sanitized untrusted spreadsheet uploads (CDN-pinned SheetJS build + sanitize-html) to avoid prototype-pollution/XSS risk",
+      "Kept Supabase access server-only via server actions, service-role key never reaching the browser",
+    ],
+    tech: ["Next.js 16", "TypeScript", "Supabase", "Tailwind CSS v4"],
+    liveUrl: "https://hive-inspect-template-importer.vercel.app/",
+    repoUrl: "https://github.com/Annu-rai/hive-inspect-template-importer",
+  },
 ];
 
 export type OngoingProject = {
@@ -126,6 +141,26 @@ export const ONGOING_PROJECTS: OngoingProject[] = [
     description: "Market intelligence & analytics frontend.",
     stack: "Next.js / React",
     url: "https://marketoracle-frontend.vercel.app/",
+  },
+];
+
+export type OpenSourceProject = {
+  name: string;
+  description: string;
+  stack: string;
+  repoUrl: string;
+  releaseUrl?: string;
+};
+
+/** Standalone open-source tools, published independently of client/SaaS work. */
+export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
+  {
+    name: "alarm-clock-cli",
+    description:
+      "A dependency-free command-line alarm clock — standard library only, cross-platform, with recurring alarms, snooze, and a foreground daemon that rings alarms live in the terminal.",
+    stack: "Python · stdlib only",
+    repoUrl: "https://github.com/Annu-rai/alarm-clock-cli",
+    releaseUrl: "https://github.com/Annu-rai/alarm-clock-cli/releases/tag/v0.1.1",
   },
 ];
 
