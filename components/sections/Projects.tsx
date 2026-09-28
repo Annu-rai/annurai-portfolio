@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { IconArrowUpRight, IconBrandGithub } from "@tabler/icons-react";
+import { IconArrowUpRight, IconBrandGithub, IconLock, IconWorld } from "@tabler/icons-react";
 import SectionTitle from "@/components/common/SectionTitle";
 import Reveal from "@/components/ui/Reveal";
 import {
@@ -7,8 +7,18 @@ import {
   ONGOING_PROJECTS,
   OPEN_SOURCE_PROJECTS,
   CLIENT_SITES,
+  GITHUB_REPOS,
+  GITHUB_PROFILE,
   type Project,
 } from "@/data/projects";
+import { SOCIALS } from "@/data/social";
+
+const EMAIL = SOCIALS.find((s) => s.label === "Email")?.href ?? "mailto:";
+
+/** Private repos can't be opened by visitors — offer an access request instead of a dead link. */
+function requestAccess(repo: string) {
+  return `${EMAIL}?subject=${encodeURIComponent(`Access request: ${repo} repository`)}`;
+}
 
 function initials(title: string) {
   return title.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase();
@@ -60,7 +70,7 @@ export default function Projects() {
               <div className="z-10 sm:col-span-6">
                 <h4 className="font-medium leading-snug text-slate-200">
                   <a
-                    href={project.liveUrl ?? "#"}
+                    href={project.liveUrl ?? (project.repoPrivate ? requestAccess(project.title) : project.repoUrl ?? "#")}
                     target="_blank"
                     rel="noreferrer"
                     className="group/link inline-flex items-baseline gap-1 transition-colors hover:text-teal-300 focus-visible:text-teal-300"
@@ -90,7 +100,7 @@ export default function Projects() {
                   ))}
                 </ul>
 
-                {project.repoUrl && (
+                {project.repoUrl && !project.repoPrivate && (
                   <a
                     href={project.repoUrl}
                     target="_blank"
@@ -98,6 +108,14 @@ export default function Projects() {
                     className="relative z-20 mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-teal-300"
                   >
                     <IconBrandGithub size={15} /> Source
+                  </a>
+                )}
+                {project.repoPrivate && (
+                  <a
+                    href={requestAccess(project.title)}
+                    className="relative z-20 mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-teal-300"
+                  >
+                    <IconLock size={15} /> Private repo · request access
                   </a>
                 )}
 
@@ -193,6 +211,67 @@ export default function Projects() {
                     className="rounded-full bg-teal-400/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-teal-300 transition-colors hover:bg-teal-400/20"
                   >
                     Latest Release
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mb-4 mt-14 flex items-baseline justify-between gap-4">
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+            All Projects on GitHub · {GITHUB_REPOS.length} Repositories
+          </h3>
+          <a
+            href={GITHUB_PROFILE}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-slate-400 transition-colors hover:text-teal-300"
+          >
+            <IconBrandGithub size={14} /> View all on GitHub
+            <IconArrowUpRight size={13} />
+          </a>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {GITHUB_REPOS.map((repo) => (
+            <li
+              key={repo.name}
+              className="flex h-full flex-col rounded-lg border border-slate-800 p-4 transition-colors hover:border-teal-300/40 hover:bg-slate-800/40"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="flex min-w-0 items-center gap-2">
+                  {repo.private ? (
+                    <IconLock size={15} className="shrink-0 text-slate-500" aria-hidden="true" />
+                  ) : (
+                    <IconBrandGithub size={15} className="shrink-0 text-slate-500" aria-hidden="true" />
+                  )}
+                  <span className="truncate text-sm font-medium text-slate-200">{repo.name}</span>
+                </span>
+                <span
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${
+                    repo.private ? "bg-slate-700/40 text-slate-400" : "bg-teal-400/10 text-teal-300"
+                  }`}
+                >
+                  {repo.private ? "Private" : "Public"}
+                </span>
+              </div>
+              <p className="mt-2 flex-1 text-sm leading-normal text-slate-400">{repo.description}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+                <span className="text-slate-500">
+                  {repo.language} · {repo.year}
+                </span>
+                {repo.liveUrl && (
+                  <a href={repo.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-teal-300 hover:underline">
+                    <IconWorld size={13} /> Live demo
+                  </a>
+                )}
+                {repo.private ? (
+                  <a href={requestAccess(repo.name)} className="inline-flex items-center gap-1 font-medium text-slate-400 hover:text-teal-300">
+                    <IconLock size={13} /> Request access
+                  </a>
+                ) : (
+                  <a href={repo.repoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-slate-400 hover:text-teal-300">
+                    <IconBrandGithub size={13} /> Source
                   </a>
                 )}
               </div>

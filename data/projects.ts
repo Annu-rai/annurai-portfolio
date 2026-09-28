@@ -8,9 +8,54 @@ export type Project = {
   image?: string;
   liveUrl?: string;
   repoUrl?: string;
+  /** Source is in a private GitHub repo — shown as "Private repo · request access" instead of a Source link. */
+  repoPrivate?: boolean;
 };
 
 export const PROJECTS: Project[] = [
+  {
+    title: "Nazztec GRC",
+    subtitle: "Saudi Compliance Automation Platform (GRC SaaS)",
+    description:
+      "Bilingual (English / Arabic, full RTL) governance, risk and compliance platform for Saudi regulators — NCA ECC, CCC, DCC, OTCC, CSCC, SAMA CSF, PDPL (SDAIA), CST CRF and ISO 27001.",
+    contributions: [
+      "Built a unified control library mapping 279 requirements across 9 frameworks (“map once, comply many”)",
+      "Delivered risk register (5×5 heatmaps, SAR exposure), vendor risk with a tokenised questionnaire portal, policies with approval workflow, audits and evidence tracking",
+      "Implemented PDPL privacy workflows — records of processing, 30-day data-subject request and 72-hour SDAIA breach clocks",
+      "Engineered auth, role-based access, multi-tenant isolation, audit trail and a typed Arabic/English i18n layer with Hijri dates",
+    ],
+    tech: ["Next.js 16", "TypeScript", "Server Actions", "SQLite", "Tailwind CSS v4", "i18n / RTL"],
+    repoUrl: "https://github.com/Annu-rai/grc-tool-saudi",
+    repoPrivate: true,
+  },
+  {
+    title: "NAZZTEC Website Redesign",
+    subtitle: "Corporate Website — UAT Concepts & Build Specs",
+    description:
+      "Homepage redesign for NAZZTEC with three design concepts for client UAT, plus Webflow and WordPress build specifications for the chosen direction.",
+    contributions: [
+      "Designed three homepage concepts (incl. editorial and bold-statement directions) with cross-linked demos",
+      "Built a fixed side-rail navigation, hero rotator and flagship services showcase",
+      "Wrote Webflow and WordPress (ACF Pro, custom post types) implementation specs with section-to-template mapping",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Webflow", "WordPress"],
+    liveUrl: "https://annu-rai.github.io/nazztec-website-uat/",
+    repoUrl: "https://github.com/Annu-rai/nazztec-website-uat",
+  },
+  {
+    title: "LittleSteps",
+    subtitle: "Preschool Marketing & Lead-Capture Site",
+    description:
+      "Responsive marketing and admissions site for a (fictional) preschool chain, with a HubSpot CRM integration for admission enquiries.",
+    contributions: [
+      "Built homepage, programs index and program detail pages with the App Router",
+      "Integrated HubSpot (CRM contacts + Forms API) for admission enquiries",
+      "Designed a token-based Tailwind CSS v4 theme",
+    ],
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "HubSpot API"],
+    repoUrl: "https://github.com/Annu-rai/Little-steps",
+    repoPrivate: true,
+  },
   {
     title: "IMONET",
     subtitle: "Real Estate SaaS Platform",
@@ -162,6 +207,39 @@ export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
     repoUrl: "https://github.com/Annu-rai/alarm-clock-cli",
     releaseUrl: "https://github.com/Annu-rai/alarm-clock-cli/releases/tag/v0.1.1",
   },
+];
+
+export type GitHubRepo = {
+  name: string;
+  description: string;
+  language: string;
+  year: number;
+  private: boolean;
+  /** Repo page — only linked for public repos (private repos 404 for visitors). */
+  repoUrl: string;
+  liveUrl?: string;
+};
+
+export const GITHUB_PROFILE = "https://github.com/Annu-rai?tab=repositories";
+
+/** Every project repository on GitHub, newest first. Private repos show a "request access" link. */
+export const GITHUB_REPOS: GitHubRepo[] = [
+  { name: "grc-tool-saudi", description: "Nazztec GRC — bilingual Saudi compliance automation platform (NCA, SAMA, PDPL, CST, ISO 27001).", language: "TypeScript", year: 2026, private: true, repoUrl: "https://github.com/Annu-rai/grc-tool-saudi" },
+  { name: "nazztec-website-uat", description: "NAZZTEC corporate website redesign — three homepage concepts plus Webflow & WordPress build specs.", language: "HTML", year: 2026, private: false, repoUrl: "https://github.com/Annu-rai/nazztec-website-uat", liveUrl: "https://annu-rai.github.io/nazztec-website-uat/" },
+  { name: "hive-inspect-template-importer", description: "Import, edit and duplicate Spectora inspection report templates (Hive Inspect take-home).", language: "TypeScript", year: 2026, private: false, repoUrl: "https://github.com/Annu-rai/hive-inspect-template-importer", liveUrl: "https://hive-inspect-template-importer.vercel.app/" },
+  { name: "annurai-portfolio", description: "This portfolio — Next.js, TypeScript, Tailwind CSS & Framer Motion.", language: "TypeScript", year: 2026, private: false, repoUrl: "https://github.com/Annu-rai/annurai-portfolio", liveUrl: "https://annurai-portfolio.vercel.app/" },
+  { name: "alarm-clock-cli", description: "Dependency-free, cross-platform command-line alarm clock with recurring alarms and snooze.", language: "Python", year: 2026, private: false, repoUrl: "https://github.com/Annu-rai/alarm-clock-cli" },
+  { name: "beyoung-shopify", description: "Shopify storefront theme customisation built on Shopify Dawn.", language: "Liquid", year: 2026, private: true, repoUrl: "https://github.com/Annu-rai/beyoung-shopify" },
+  { name: "Little-steps", description: "LittleSteps — preschool marketing & admissions site with HubSpot CRM integration.", language: "TypeScript", year: 2026, private: true, repoUrl: "https://github.com/Annu-rai/Little-steps" },
+  { name: "marketoracle-ai-main", description: "MarketOracle — stock intelligence dashboard with live quotes and intraday charts.", language: "TypeScript", year: 2026, private: true, repoUrl: "https://github.com/Annu-rai/marketoracle-ai-main", liveUrl: "https://marketoracle-frontend.vercel.app/" },
+  { name: "cis-payroll-assignment", description: "Contractor payroll console — weekly timesheets and a client-side pay-status state machine.", language: "TypeScript", year: 2026, private: true, repoUrl: "https://github.com/Annu-rai/cis-payroll-assignment", liveUrl: "https://cis-payroll-demo.vercel.app/" },
+  { name: "assessment-manager", description: "Assessment management dashboard with reporting.", language: "JavaScript", year: 2026, private: false, repoUrl: "https://github.com/Annu-rai/assessment-manager", liveUrl: "https://assessment-manager-five.vercel.app/" },
+  { name: "fictional", description: "Responsive landing page for a fictional brand.", language: "HTML", year: 2026, private: false, repoUrl: "https://github.com/Annu-rai/fictional" },
+  { name: "marketoracle-frontend", description: "MarketOracle AI trading platform — frontend.", language: "TypeScript", year: 2026, private: true, repoUrl: "https://github.com/Annu-rai/marketoracle-frontend", liveUrl: "https://marketoracle-frontend.vercel.app/" },
+  { name: "marketoracle-backend", description: "MarketOracle AI trading platform — backend API.", language: "JavaScript", year: 2026, private: true, repoUrl: "https://github.com/Annu-rai/marketoracle-backend" },
+  { name: "Eshkon", description: "SaaS platform built from Vercel templates (in active development).", language: "TypeScript", year: 2026, private: false, repoUrl: "https://github.com/Annu-rai/Eshkon", liveUrl: "https://eshkon-eta.vercel.app/" },
+  { name: "IMONET.io", description: "IMONET — real estate SaaS dashboard with multi-tenant branding and analytics.", language: "JavaScript", year: 2025, private: true, repoUrl: "https://github.com/Annu-rai/IMONET.io", liveUrl: "https://imonet.io/" },
+  { name: "MY-HOME-ROCKS", description: "Early HTML/CSS website project.", language: "HTML", year: 2022, private: false, repoUrl: "https://github.com/Annu-rai/MY-HOME-ROCKS" },
 ];
 
 export type ClientSite = {
