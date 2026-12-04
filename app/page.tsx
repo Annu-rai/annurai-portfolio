@@ -2,7 +2,7 @@ import Nav from "@/components/editorial/Nav";
 import Work from "@/components/editorial/Work";
 import RevealObserver from "@/components/editorial/RevealObserver";
 import { SITE, FOCUS_AREAS } from "@/lib/constants";
-import { EXPERIENCES } from "@/data/experience";
+import { EXPERIENCES, EDUCATION } from "@/data/experience";
 import { SKILL_GROUPS } from "@/data/skills";
 import {
   PROJECTS,
@@ -19,19 +19,19 @@ const social = (label: string) => SOCIALS.find((s) => s.label === label)?.href ?
 
 const SERVICES = [
   {
-    title: "SaaS & Dashboards",
-    copy: "Multi-tenant SaaS dashboards with real-time KPI analytics, widgets and filterable data tables.",
-    points: ["Multi-tenant branding & isolation", "Role-Based Access Control (RBAC)", "Real-time KPI analytics", "Secure auth & protected routes"],
+    title: "LLM Apps & Copilots",
+    copy: "Conversational copilots on OpenAI and Claude, with answers grounded in live business data.",
+    points: ["Prompt engineering & system prompts", "Structured / JSON outputs rendered as UI", "Streaming chat interfaces", "Secure, role-aware data access"],
   },
   {
-    title: "Frontend Architecture",
-    copy: "I own the frontend end to end: component systems, state, and the rendering strategy.",
-    points: ["Next.js App Router & Server Actions", "SSR / SSG / ISR rendering", "Scalable component architecture", "i18n with full RTL support"],
+    title: "RAG, Agents & MCP",
+    copy: "Retrieval pipelines and agentic workflows that call real tools instead of guessing.",
+    points: ["Chunking, embeddings & vector search", "Hybrid vector + full-text search", "Tool / function calling & LangGraph", "Model Context Protocol (MCP)"],
   },
   {
-    title: "Performance & SEO",
-    copy: "Fast, findable, accessible sites across real estate, healthcare, construction and e-commerce.",
-    points: ["Core Web Vitals optimisation", "Technical SEO & structured data", "Security headers & audits", "WordPress, Webflow & Shopify builds"],
+    title: "Full Stack & SaaS",
+    copy: "From prompt and retrieval design to API, UI and deployment, owned end to end.",
+    points: ["Next.js + Node.js / Python", "Multi-tenant SaaS with RBAC", "SSR / SSG / ISR & Core Web Vitals", "Docker, Nginx, Vercel, AWS & CI/CD"],
   },
 ];
 
@@ -63,12 +63,12 @@ export default function Home() {
       <main id="top">
         {/* Hero */}
         <section className="section hero">
-          <div className="eyebrow">SaaS platforms · Dashboards · Frontend architecture · Performance</div>
+          <div className="eyebrow">LLM apps · RAG · AI agents · MCP · Full stack · AI GRC</div>
           <div className="hero-grid">
             <h1>
               I build
               <br />
-              <em>SaaS platforms.</em>
+              <em>AI products.</em>
             </h1>
             <div className="hero-copy">
               <p>{SITE.intro}</p>
@@ -84,14 +84,14 @@ export default function Home() {
           </div>
           <div className="hero-art" aria-hidden="true">
             <div className="hero-art-word">
-              Build
+              Ask
               <br />
-              Ship
+              Retrieve
               <br />
-              Scale
+              Act
             </div>
             <div className="hero-art-note">
-              FRONTEND PORTFOLIO
+              AI & FULL STACK PORTFOLIO
               <br />
               {SITE.name.toUpperCase()} · {SITE.role.toUpperCase()}
             </div>
@@ -114,8 +114,8 @@ export default function Home() {
               <em>product work.</em>
             </h2>
             <p>
-              {PROJECTS.length} shipped platforms and builds, from compliance SaaS and trading analytics to AI
-              commerce. Each one opens a short case study.
+              {PROJECTS.length} shipped products, from AI copilots and RAG assistants to compliance SaaS and
+              trading analytics. Each one opens a short case study.
             </p>
           </div>
           <Work />
@@ -165,8 +165,8 @@ export default function Home() {
                 <em>to the table.</em>
               </h2>
               <p>
-                From architecture to the last Core Web Vital: I design frontend systems that scale with the
-                product and the team behind it.
+                I own the full lifecycle, from prompt and retrieval design to API, UI and deployment, so the AI
+                actually works inside the product.
               </p>
             </div>
             <div className="service-grid">
@@ -191,15 +191,15 @@ export default function Home() {
                   <small>{g.category}</small>
                   <ul>
                     {g.skills.map((sk) => (
-                      <li key={sk.name}>{sk.name}</li>
+                      <li key={sk}>{sk}</li>
                     ))}
                   </ul>
                 </div>
               ))}
             </div>
             <div className="process" aria-label="How I work">
-              <span>Brief</span> <b>→</b> <span>Architecture</span> <b>→</b> <span>Build</span> <b>→</b>{" "}
-              <span>Optimise</span> <b>→</b> <span>Ship</span>
+              <span>Prompt</span> <b>→</b> <span>Retrieve</span> <b>→</b> <span>Ground</span> <b>→</b>{" "}
+              <span>Build</span> <b>→</b> <span>Ship</span>
             </div>
           </div>
         </section>
@@ -209,18 +209,21 @@ export default function Home() {
           <div className="section-kicker">04 / About me</div>
           <div className="about-grid" style={{ marginTop: 35 }}>
             <h2>
-              I architect
+              I ground
               <br />
-              the frontend.
+              the model.
               <br />
               <em>Then I ship it.</em>
             </h2>
             <div>
-              <p>{SITE.intro}</p>
               <p>
-                I&apos;ve delivered 20+ production websites and architected multi-tenant SaaS dashboards for
-                clients across the US, Australia and Canada, with a focus on RBAC, performance, and clean,
-                scalable architecture.
+                AI-focused full stack developer with 8+ years in web development and 3+ years building
+                production applications with React, Next.js, TypeScript, Node.js and Python.
+              </p>
+              <p>
+                I&apos;ve shipped AI assistants inside real estate SaaS, e-commerce and GRC platforms, plus
+                multi-tenant dashboards and 20+ production websites for clients in the US, Australia and
+                Canada. Right now I&apos;m an Independent Senior Consultant for NAZZTEC.
               </p>
               <a className="text-link" href={SITE.resumeUrl} target="_blank" rel="noreferrer">
                 Download resume ↗
@@ -230,19 +233,21 @@ export default function Home() {
           <div className="info-cards">
             <div>
               <small>Current</small>
-              <b>{SITE.role}</b>
+              <b>Independent Senior Consultant, NAZZTEC</b>
             </div>
             <div>
-              <small>Focus</small>
-              <b>SaaS dashboards, multi-tenancy & RBAC</b>
+              <small>Experience</small>
+              <b>8+ years web · 3+ years production apps</b>
             </div>
             <div>
-              <small>Delivered</small>
-              <b>20+ production sites · 3 SaaS platforms</b>
+              <small>Availability</small>
+              <b>Immediate · {SITE.location} · Remote / Hybrid</b>
             </div>
             <div>
-              <small>Clients in</small>
-              <b>US · Canada · Australia</b>
+              <small>Education</small>
+              <b>
+                {EDUCATION.degree}, {EDUCATION.school} ({EDUCATION.year})
+              </b>
             </div>
           </div>
           <div className="timeline">
@@ -253,6 +258,13 @@ export default function Home() {
                   <p className="role">{e.role}</p>
                   <p className="company">{e.company}</p>
                   <p>{e.description}</p>
+                  {e.highlights && (
+                    <ul className="highlights">
+                      {e.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  )}
                   <ul className="pill-row">
                     {e.tech.map((t) => (
                       <li key={t}>{t}</li>
@@ -341,13 +353,13 @@ export default function Home() {
           <div style={{ maxWidth: 1500, margin: "auto" }}>
             <div className="section-kicker">06 / Let&apos;s connect</div>
             <h2>
-              Looking for a
+              Looking for an
               <br />
-              <em>frontend engineer?</em>
+              <em>AI developer?</em>
             </h2>
             <p className="lede">
-              I&apos;ve partnered with founders and product teams across the US, Canada and Australia. Have a
-              project in mind? My inbox is always open.
+              Open to AI Developer, AI Engineer (LLM Apps), Full Stack AI Developer and AI GRC roles. I&apos;m
+              available immediately, remote or hybrid, and I&apos;ve worked with teams across the US, Canada and Australia.
             </p>
             <div className="contact-links">
               <a href={`mailto:${SITE.email}`}>

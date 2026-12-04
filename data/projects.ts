@@ -14,6 +14,35 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    title: "AI E-commerce Assistant",
+    subtitle: "AI Shopping Copilot · Trailhead Supply Co.",
+    description:
+      "An outdoor & travel gear storefront where an AI copilot uses tool calling to query live product, price and stock data, so its answers stay grounded and never invent products or prices.",
+    contributions: [
+      "Built the AI copilot with LLM tool calling over live catalog, pricing and inventory data",
+      "Implemented hybrid vector + full-text search combining semantic and keyword matching",
+      "Delivered the full storefront: catalog, cart and Stripe checkout",
+      "Built the backend APIs behind the copilot and the store",
+    ],
+    tech: ["Next.js", "TypeScript", "Node.js", "LLM Tool Calling", "Vector Database", "Full-Text Search", "Stripe"],
+    liveUrl: "https://ai-ecommerce-assistant-alpha.vercel.app/",
+  },
+  {
+    title: "IMONET",
+    subtitle: "AI-Powered Real Estate Management SaaS",
+    description:
+      "Real estate management SaaS with a contextual AI assistant that answers tenant, lease and contract questions, on top of role-based dashboards, lease tracking, invoicing (SEPA export) and maintenance ticketing.",
+    contributions: [
+      "Shipped a RAG + tool-calling assistant over property documents and live lease, invoice and maintenance APIs",
+      "Built the retrieval layer: chunking, embeddings, vector search and role-aware filtering per Owner / Tenant / Manager",
+      "Designed system prompts and structured JSON outputs rendered as cards, tables and actions, streamed into a React chat",
+      "Led full stack development: REST APIs, multi-tenant PostgreSQL models, JWT / OAuth / Google login with RBAC",
+      "40% faster page loads with SSR / SSG / ISR; Docker, Vercel and CI/CD deployments",
+    ],
+    tech: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "OpenAI / Anthropic APIs", "RAG", "Tool Calling", "RBAC", "Docker"],
+    liveUrl: "https://imonet.io/",
+  },
+  {
     title: "Nazztec GRC",
     subtitle: "Saudi Compliance Automation Platform (GRC SaaS)",
     description:
@@ -27,48 +56,6 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js 16", "TypeScript", "Server Actions", "SQLite", "Tailwind CSS v4", "i18n / RTL"],
     repoUrl: "https://github.com/Annu-rai/grc-tool-saudi",
     repoPrivate: true,
-  },
-  {
-    title: "NAZZTEC Website Redesign",
-    subtitle: "Corporate Website — UAT Concepts & Build Specs",
-    description:
-      "Homepage redesign for NAZZTEC with three design concepts for client UAT, plus Webflow and WordPress build specifications for the chosen direction.",
-    contributions: [
-      "Designed three homepage concepts (incl. editorial and bold-statement directions) with cross-linked demos",
-      "Built a fixed side-rail navigation, hero rotator and flagship services showcase",
-      "Wrote Webflow and WordPress (ACF Pro, custom post types) implementation specs with section-to-template mapping",
-    ],
-    tech: ["HTML", "CSS", "JavaScript", "Webflow", "WordPress"],
-    liveUrl: "https://annu-rai.github.io/nazztec-website-uat/",
-    repoUrl: "https://github.com/Annu-rai/nazztec-website-uat",
-  },
-  {
-    title: "LittleSteps",
-    subtitle: "Preschool Marketing & Lead-Capture Site",
-    description:
-      "Responsive marketing and admissions site for a (fictional) preschool chain, with a HubSpot CRM integration for admission enquiries.",
-    contributions: [
-      "Built homepage, programs index and program detail pages with the App Router",
-      "Integrated HubSpot (CRM contacts + Forms API) for admission enquiries",
-      "Designed a token-based Tailwind CSS v4 theme",
-    ],
-    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "HubSpot API"],
-    repoUrl: "https://github.com/Annu-rai/Little-steps",
-    repoPrivate: true,
-  },
-  {
-    title: "IMONET",
-    subtitle: "Real Estate SaaS Platform",
-    description:
-      "Real estate SaaS dashboard with multi-tenant branding and analytics modules.",
-    contributions: [
-      "Designed Role-Based Access Control (RBAC)",
-      "Built a multi-tenant branding system",
-      "Developed the KPI analytics dashboard",
-      "Optimized rendering with SSR / SSG",
-    ],
-    tech: ["Next.js", "TypeScript", "SSR / SSG"],
-    liveUrl: "https://imonet.io/",
   },
   {
     title: "TRADEDEQ",
@@ -101,21 +88,6 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/Annu-rai",
   },
   {
-    title: "NOSTDS",
-    subtitle: "Healthcare Verification Platform",
-    description:
-      "Confidential STD testing & verification directory connecting users to testing centres and labs.",
-    contributions: [
-      "Conducted a full black-box technical audit — SEO, performance, accessibility & security",
-      "Flagged missing HTTP security headers on health-sensitive data and delivered a next.config.js fix",
-      "Diagnosed a duplicate page-title bug and scoped JSON-LD structured data for local/health search",
-      "Delivered a prioritized (P0–P2) fix list with Jira/Linear-ready tickets",
-    ],
-    tech: ["Next.js", "App Router", "nginx", "Security Headers"],
-    image: "/projects/nostds.png",
-    liveUrl: "https://nostds.com/",
-  },
-  {
     title: "CIS Payroll",
     subtitle: "Contractor Payroll Console",
     description:
@@ -128,20 +100,6 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["TypeScript", "Next.js", "State Machine"],
     liveUrl: "https://cis-payroll-demo.vercel.app/",
-  },
-  {
-    title: "AI E-commerce Assistant",
-    subtitle: "AI-Powered Shopping Copilot",
-    description:
-      "Trailhead Supply Co. — an outdoor & travel gear storefront where an AI copilot sits alongside traditional browsing, backed by real inventory, pricing, and checkout.",
-    contributions: [
-      "Built an AI copilot for conversational product discovery and recommendations",
-      "Implemented hybrid vector + full-text search over the product catalog",
-      "Wired real-time inventory and pricing to a live database",
-      "Delivered a functional cart and checkout flow for end-to-end purchases",
-    ],
-    tech: ["Next.js", "TypeScript", "AI SDK", "Vector Search"],
-    liveUrl: "https://ai-ecommerce-assistant-alpha.vercel.app/",
   },
   {
     title: "Hive Template Importer",
@@ -157,6 +115,49 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js 16", "TypeScript", "Supabase", "Tailwind CSS v4"],
     liveUrl: "https://hive-inspect-template-importer.vercel.app/",
     repoUrl: "https://github.com/Annu-rai/hive-inspect-template-importer",
+  },
+  {
+    title: "NOSTDS",
+    subtitle: "Healthcare Verification Platform",
+    description:
+      "Confidential STD testing & verification directory connecting users to testing centres and labs.",
+    contributions: [
+      "Conducted a full black-box technical audit — SEO, performance, accessibility & security",
+      "Flagged missing HTTP security headers on health-sensitive data and delivered a next.config.js fix",
+      "Diagnosed a duplicate page-title bug and scoped JSON-LD structured data for local/health search",
+      "Delivered a prioritized (P0–P2) fix list with Jira/Linear-ready tickets",
+    ],
+    tech: ["Next.js", "App Router", "nginx", "Security Headers"],
+    image: "/projects/nostds.png",
+    liveUrl: "https://nostds.com/",
+  },
+  {
+    title: "NAZZTEC Website Redesign",
+    subtitle: "Corporate Website — UAT Concepts & Build Specs",
+    description:
+      "Homepage redesign for NAZZTEC with three design concepts for client UAT, plus Webflow and WordPress build specifications for the chosen direction.",
+    contributions: [
+      "Designed three homepage concepts (incl. editorial and bold-statement directions) with cross-linked demos",
+      "Built a fixed side-rail navigation, hero rotator and flagship services showcase",
+      "Wrote Webflow and WordPress (ACF Pro, custom post types) implementation specs with section-to-template mapping",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Webflow", "WordPress"],
+    liveUrl: "https://annu-rai.github.io/nazztec-website-uat/",
+    repoUrl: "https://github.com/Annu-rai/nazztec-website-uat",
+  },
+  {
+    title: "LittleSteps",
+    subtitle: "Preschool Marketing & Lead-Capture Site",
+    description:
+      "Responsive marketing and admissions site for a (fictional) preschool chain, with a HubSpot CRM integration for admission enquiries.",
+    contributions: [
+      "Built homepage, programs index and program detail pages with the App Router",
+      "Integrated HubSpot (CRM contacts + Forms API) for admission enquiries",
+      "Designed a token-based Tailwind CSS v4 theme",
+    ],
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "HubSpot API"],
+    repoUrl: "https://github.com/Annu-rai/Little-steps",
+    repoPrivate: true,
   },
 ];
 

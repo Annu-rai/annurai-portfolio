@@ -1,27 +1,21 @@
 export const SITE = {
   name: "Annu Rai",
-  role: "Senior Frontend Engineer",
-  subtitle: "SaaS Dashboard Architect",
+  role: "AI Developer · Full Stack",
+  subtitle: "LLM Apps · RAG · AI Agents · MCP",
   tagline:
-    "I design and build scalable SaaS platforms, analytics dashboards, and high-performance frontend systems.",
+    "AI-focused full stack developer building LLM-powered products: copilots, RAG pipelines and agentic workflows, shipped in fast, production-grade UIs.",
   intro:
-    "I design and build scalable SaaS platforms, analytics dashboards, and high-performance frontend systems using modern frameworks and optimized rendering strategies.",
+    "I design and ship LLM-powered products end to end: conversational copilots, RAG pipelines, agentic workflows with tool calling, and hybrid vector + full-text search, all grounded in live business data.",
   resumeUrl: "/Annu_Kumari_AI_Developer.pdf",
   email: "annuece92@gmail.com",
+  location: "New Delhi, India",
 } as const;
 
 export const FOCUS_AREAS = [
-  "SaaS Dashboard Architecture",
-  "Multi-Tenant Systems",
-  "Role-Based Access Control (RBAC)",
-  "High Performance UI",
-  "SEO & Core Web Vitals Optimization",
+  "LLM Apps (OpenAI, Claude)",
+  "RAG Pipelines",
+  "AI Agents, Tool Calling & MCP",
+  "Full Stack (Next.js + Node.js / Python)",
+  "Multi-Tenant SaaS & RBAC",
+  "AI GRC & GovRAMP",
 ] as const;
-
-export const NAV_LINKS = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-] as const;
-
-export type NavLink = (typeof NAV_LINKS)[number];

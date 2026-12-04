@@ -1,53 +1,37 @@
-import type { IconType } from "react-icons";
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiJavascript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiPostgresql,
-  SiPrisma,
-  SiGit,
-  SiFigma,
-  SiVercel,
-  SiFramer,
-} from "react-icons/si";
+export type SkillGroup = { category: string; skills: string[] };
 
-export type Skill = { name: string; icon: IconType };
-export type SkillGroup = { category: string; skills: Skill[] };
-
+/** Mirrors "Technical Skills" in public/Annu_Kumari_AI_Developer.pdf. */
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: "Languages",
-    skills: [
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "JavaScript", icon: SiJavascript },
-    ],
+    category: "Generative AI & LLMs",
+    skills: ["OpenAI API", "Anthropic Claude API", "Prompt Engineering", "Structured / JSON Outputs", "Streaming", "Context Management"],
   },
   {
-    category: "Frameworks",
-    skills: [
-      { name: "React", icon: SiReact },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Node.js", icon: SiNodedotjs },
-    ],
+    category: "RAG & Retrieval",
+    skills: ["Chunking", "Embeddings", "Vector Databases", "Hybrid Search", "Elasticsearch", "Meilisearch"],
   },
   {
-    category: "Styling & Motion",
-    skills: [
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-      { name: "Framer Motion", icon: SiFramer },
-    ],
+    category: "Agents & Orchestration",
+    skills: ["Tool / Function Calling", "LangGraph", "Agentic Workflows", "MCP", "Grounding on Live Data"],
   },
   {
-    category: "Data & Tools",
-    skills: [
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "Prisma", icon: SiPrisma },
-      { name: "Git", icon: SiGit },
-      { name: "Figma", icon: SiFigma },
-      { name: "Vercel", icon: SiVercel },
-    ],
+    category: "Frontend",
+    skills: ["React", "Next.js", "TypeScript", "Redux", "Tailwind CSS", "SSR / SSG / ISR"],
+  },
+  {
+    category: "Backend & Data",
+    skills: ["Node.js", "Express", "Python", "PHP / Laravel", "PostgreSQL", "MySQL", "MongoDB", "Supabase"],
+  },
+  {
+    category: "Auth & Integrations",
+    skills: ["JWT", "OAuth 2.0", "RBAC", "Stripe"],
+  },
+  {
+    category: "DevOps & Cloud",
+    skills: ["Docker", "Linux / Nginx", "CI/CD", "Vercel", "AWS"],
+  },
+  {
+    category: "Testing & Tools",
+    skills: ["Playwright", "Puppeteer", "Postman", "Git", "Claude Code"],
   },
 ];
