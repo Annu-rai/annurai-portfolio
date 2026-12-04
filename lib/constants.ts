@@ -6,7 +6,7 @@ export const SITE = {
     "I design and build scalable SaaS platforms, analytics dashboards, and high-performance frontend systems.",
   intro:
     "I design and build scalable SaaS platforms, analytics dashboards, and high-performance frontend systems using modern frameworks and optimized rendering strategies.",
-  resumeUrl: "/Annu_Kumari_update.pdf",
+  resumeUrl: "/Annu_Kumari_AI_Developer.pdf",
   email: "annuece92@gmail.com",
 } as const;
 
