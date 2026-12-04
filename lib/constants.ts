@@ -1,5 +1,5 @@
 export const SITE = {
-  name: "Annu Rai",
+  name: "Annu Kumari",
   role: "AI Developer · Full Stack",
   subtitle: "LLM Apps · RAG · AI Agents · MCP",
   tagline:
