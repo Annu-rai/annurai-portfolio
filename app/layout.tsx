@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { DM_Sans, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+import "./editorial.css";
 import { SITE } from "@/lib/constants";
-import Spotlight from "@/components/ui/Spotlight";
-import SmoothScroll from "@/components/ui/SmoothScroll";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
 });
 
@@ -53,11 +52,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${bricolage.variable}`}
     >
-      <body className="min-h-full bg-slate-900 text-slate-400 selection:bg-teal-300/20 selection:text-teal-200">
-        <Spotlight />
-        <SmoothScroll />
+      <body>
         {children}
       </body>
     </html>
